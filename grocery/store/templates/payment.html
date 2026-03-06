@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Payment</h2>
+
+<button id="pay-btn" class="btn btn-primary">
+
+Pay Now
+
+</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+
+"key":"rzp_test_SNVBiJ2uhYTMpv",
+
+"amount":"{{payment.amount}}",
+
+"currency":"INR",
+
+"name":"Grocery Store",
+
+"description":"Order Payment",
+
+"order_id":"{{payment.id}}",
+
+handler:function(response){
+
+window.location.href="/success"
+
+}
+
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick=function(e){
+
+rzp.open();
+
+e.preventDefault();
+
+}
+
+</script>
+
+{% endblock %}

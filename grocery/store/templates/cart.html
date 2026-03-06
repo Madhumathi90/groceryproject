@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Your Cart</h2>
+
+{% for product in products %}
+
+<p>
+
+{{product.name}} -
+
+₹{{product.price}}
+
+</p>
+
+{% endfor %}
+
+<a href="/checkout" class="btn btn-success">Checkout</a>
+
+{% endblock %}

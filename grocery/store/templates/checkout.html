@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Checkout</h2>
+
+<form action="/payment">
+
+<input class="form-control" placeholder="Name">
+
+<br>
+
+<input class="form-control" placeholder="Address">
+
+<br>
+
+<button class="btn btn-success">
+
+Proceed to Payment
+
+</button>
+
+</form>
+
+{% endblock %}
